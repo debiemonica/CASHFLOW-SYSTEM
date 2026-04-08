@@ -1,0 +1,54 @@
+version: '3.9'
+
+services:
+  cashflow-app:
+    build: ./cashflow-app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - springboot
+      - django
+
+  php:
+    build: ./php
+    ports:
+      - "8080:80"
+    depends_on:
+      - postgres
+
+  springboot:
+    build: ./springboot
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cashflow
+      SPRING_DATASOURCE_USERNAME: cashflow_user
+      SPRING_DATASOURCE_PASSWORD: cashflow_pass
+    depends_on:
+      - postgres
+
+  django:
+    build: ./django
+    ports:
+      - "8000:8000"
+    environment:
+      DB_HOST: postgres
+      DB_NAME: cashflow
+      DB_USER: cashflow_user
+      DB_PASSWORD: cashflow_pass
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: cashflow
+      POSTGRES_USER: cashflow_user
+      POSTGRES_PASSWORD: cashflow_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
