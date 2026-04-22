@@ -1,50 +1,21 @@
-CREATE DATABASE cashflow;
+DROP TABLE IF EXISTS expenses CASCADE;
+DROP TABLE IF EXISTS users CASCADE;
 
-CREATE TABLE IF NOT EXISTS users (
+CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     username VARCHAR(100) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
     email VARCHAR(200),
+    total_money DECIMAL(10,2) DEFAULT 0,
     created_at TIMESTAMP DEFAULT NOW()
 );
 
-CREATE TABLE IF NOT EXISTS expenses (
+CREATE TABLE expenses (
     id SERIAL PRIMARY KEY,
     user_id INT REFERENCES users(id),
     amount DECIMAL(10,2) NOT NULL,
     category VARCHAR(50),
-    note TEXT,
-    date DATE,
-    created_at TIMESTAMP DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS budgets (
-    id SERIAL PRIMARY KEY,
-    user_id INT REFERENCES users(id),
-    monthly_limit DECIMAL(10,2),
-    month VARCHAR(7)
-);
-
-CREATE TABLE IF NOT EXISTS emergency_funds (
-    id SERIAL PRIMARY KEY,
-    user_id INT REFERENCES users(id),
-    amount DECIMAL(10,2),
-    created_at TIMESTAMP DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS savings (
-    id SERIAL PRIMARY KEY,
-    user_id INT REFERENCES users(id),
-    amount DECIMAL(10,2),
-    created_at TIMESTAMP DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS bills (
-    id SERIAL PRIMARY KEY,
-    user_id INT REFERENCES users(id),
-    bill_name VARCHAR(100),
-    amount DECIMAL(10,2),
-    due_date DATE,
-    is_paid BOOLEAN DEFAULT FALSE,
+    description TEXT,
+    date DATE NOT NULL,
     created_at TIMESTAMP DEFAULT NOW()
 );

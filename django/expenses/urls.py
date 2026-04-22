@@ -1,15 +1,12 @@
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter
+from django.urls import path
 from . import views
 
-router = DefaultRouter()
-router.register(r'expenses', views.ExpenseViewSet)
-router.register(r'budgets', views.BudgetViewSet)
-router.register(r'bills', views.BillViewSet)
-router.register(r'emergency-funds', views.EmergencyFundViewSet)
-router.register(r'savings', views.SavingsViewSet)
-
 urlpatterns = [
-    path('', include(router.urls)),
-    path('dashboard/', views.dashboard, name='dashboard'),
+    path('register/', views.register),
+    path('login/', views.login),
+    path('user/<int:user_id>/', views.user_detail),
+    path('user/<int:user_id>/expenses/', views.expenses),
+    path('user/<int:user_id>/expenses/<int:expense_id>/', views.delete_expense),
+    path('user/<int:user_id>/calendar/', views.calendar_expenses),
+    path('user/<int:user_id>/dashboard/', views.dashboard),
 ]
